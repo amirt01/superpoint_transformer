@@ -194,7 +194,7 @@ This project was tested with:
 - Linux OS
 - **64G** RAM
 - NVIDIA GTX 1080 Ti **11G**, NVIDIA V100 **32G**, NVIDIA A40 **48G**
-- CUDA 12.6 and 12.8
+- CUDA 12.6, 12.8 and 12.9
 - conda 23.3.1
 
 <br>

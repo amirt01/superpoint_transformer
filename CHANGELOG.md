@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 ### Changed
 
 - Migrated to NumPy 2. `install.sh` now targets Python 3.13, PyTorch 2.8.0
-and CUDA 12.6 or 12.8 (CUDA 11.8 and 12.1 are no longer supported).
+and CUDA 12.6, 12.8 or 12.9 (CUDA 11.8 and 12.1 are no longer supported).
 
 - Moved the graph connected components and graph partitioning algorithms 
 introduced in EZ-SP to a standalone library: 

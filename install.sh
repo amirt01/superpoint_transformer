@@ -6,7 +6,7 @@ PROJECT_NAME=spt
 # for Python 3.13, and torch-graph-components requires Python < 3.14
 PYTHON=3.13
 TORCH=2.8.0
-CUDA_SUPPORTED=(12.6 12.8)
+CUDA_SUPPORTED=(12.6 12.8 12.9)
 
 # Check if torchsparse should be installed
 INSTALL_TORCHSPARSE=false
