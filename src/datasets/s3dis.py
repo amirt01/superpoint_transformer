@@ -231,7 +231,7 @@ def read_s3dis_room(
     alignment_file = osp.join(area_dir, f'{area}_alignmentAngle.txt')
     alignments = pd.read_csv(
         alignment_file, sep=' ', header=None, skiprows=2).values
-    angle = float(alignments[np.where(alignments[:, 0] == room_name), 1])
+    angle = float(alignments[alignments[:, 0] == room_name, 1].item())
 
     # Matrix to rotate the room to its canonical orientation
     R = rodrigues_rotation_matrix(

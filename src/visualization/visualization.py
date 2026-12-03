@@ -926,7 +926,7 @@ def visualize_3d(
         # Identify erroneous point indices
         ignore = void_classes if void_classes else []
         ignore = ignore + [-1]
-        indices = np.where((pred != y) & (~np.in1d(y, ignore)))[0]
+        indices = np.where((pred != y) & (~np.isin(y, ignore)))[0]
 
         # Prepare the color for erroneous points
         error_color = 'red' if error_color is None \

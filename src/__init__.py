@@ -1,3 +1,9 @@
+import os
+
+# torch>=2.6 defaults `torch.load` to `weights_only=True`, which rejects
+# our checkpoints (they pickle hydra partials as hyperparameters)
+os.environ.setdefault('TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD', '1')
+
 from .debug import is_debug_enabled, debug, set_debug
 import src.data
 import src.datasets
