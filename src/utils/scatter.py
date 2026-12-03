@@ -85,7 +85,11 @@ def scatter_pca(x, idx, on_cpu=False, algorithm='eigh'):
         eigenvec = eigenvec.to(device)
 
     elif algorithm == 'eigh':
-        eigenval, eigenvec = torch.linalg.eigh(cov, UPLO='U')
+        # Chunked: since torch 2.8, cuSOLVER's batched eigh needs ~250 KB
+        # of workspace per matrix, so a large batch runs out of GPU memory
+        eigenval, eigenvec = zip(*[
+            torch.linalg.eigh(c, UPLO='U') for c in cov.split(4096)])
+        eigenval, eigenvec = torch.cat(eigenval), torch.cat(eigenvec)
 
     elif algorithm == 'eig':
         cov[:, ij[:, 1], ij[:, 0]] = upper_triangle
